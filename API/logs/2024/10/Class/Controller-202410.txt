@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "message": "Class successfully created!",
+  "Data": {
+    "NameClass": "1/5",
+    "NumberofStudents": 20,
+    "NumberofSubjects": 6,
+    "startdate": "2024-10-20",
+    "enddate": "2024-10-20"
+  },
+  "Endpoint": "/api/Class/Create",
+  "Timestamp": "2024-10-20T10:28:28.1826155+02:00",
+  "userId": 1
+},
