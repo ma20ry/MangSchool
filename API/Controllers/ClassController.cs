@@ -12,6 +12,7 @@ using Newtonsoft.Json;
 using NPOI.Util;
 using Serilog;
 using System;
+using System.ComponentModel;
 using System.Text.Json;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -74,7 +75,7 @@ namespace API.Controllers
 
         }
         [HttpPut]
-        public async Task<ActionResult<bool>> Update(ClassUpdateDTO classes)
+        public async Task<ActionResult<bool>> Updatte(ClassUpdateDTO classes)
         {
             if (classes == null)
             {
@@ -144,25 +145,20 @@ namespace API.Controllers
         public async Task<ActionResult<ClassUpdateDTO>> GetByIdAsync(int id)
         {
 
-            var data = await _ClassService.GetByIdAsync(id);
-
-            if (data == null)
-            {
-                Log.Warning("not class {@ID} ", id);
-                return BadRequest("NotFoun");
-                /*throw new CustomNotFound();*/
-            }
             try
             {
+                var data = await _ClassService.GetByIdAsync(id);
 
-                var existingClass = await _ClassService.GetByIdAsync(id);
-                if (existingClass == null)
+                if (data == null)
                 {
-                    return NotFound("Class not found.");
+                    string endpointName = HttpContext.Request.Path;
+                    _loggingService.LogWarning<WarningException>(new WarningException($"No data found for ID: {id}"), endpointName);
+                    return BadRequest("not found");
                 }
-                string endpointName = HttpContext.Request.Path;
-                _loggingService.LogDeleteSuccess(endpointName, existingClass);
-                return Ok(existingClass);  // Return the deletion information
+
+                string successEndpointName = HttpContext.Request.Path;
+                _loggingService.LogGetSuccess(data, successEndpointName);
+                return Ok(data);
             }
             catch (DbUpdateException dbex)
             {

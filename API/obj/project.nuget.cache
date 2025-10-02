@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "dgSpecHash": "n0DCoP5XHcE=",
-  "success": true,
+  "dgSpecHash": "8yePmO98y4U=",
+  "success": false,
   "projectFilePath": "C:\\Users\\HP\\source\\repos\\MangSchool\\API\\API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\HP\\.nuget\\packages\\automapper\\13.0.1\\automapper.13.0.1.nupkg.sha512",
@@ -97,9 +97,9 @@
     "C:\\Users\\HP\\.nuget\\packages\\mono.texttemplating\\2.2.1\\mono.texttemplating.2.2.1.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\newtonsoft.json.bson\\1.0.2\\newtonsoft.json.bson.1.0.2.nupkg.sha512",
-    "C:\\Users\\HP\\.nuget\\packages\\nlog\\5.3.4\\nlog.5.3.4.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\nlog\\5.5.1\\nlog.5.5.1.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\nlog.extensions.logging\\5.3.14\\nlog.extensions.logging.5.3.14.nupkg.sha512",
-    "C:\\Users\\HP\\.nuget\\packages\\nlog.web.aspnetcore\\5.3.14\\nlog.web.aspnetcore.5.3.14.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\nlog.web.aspnetcore\\5.5.0\\nlog.web.aspnetcore.5.5.0.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\npoi\\2.7.1\\npoi.2.7.1.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\serilog\\4.0.0\\serilog.4.0.0.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\serilog.aspnetcore\\8.0.3\\serilog.aspnetcore.8.0.3.nupkg.sha512",
@@ -167,9 +167,22 @@
     {
       "code": "NU1701",
       "level": "Warning",
-      "warningLevel": 1,
       "message": "Package 'Microsoft.AspNet.WebApi.Core 5.3.0' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0'. This package may not be fully compatible with your project.",
+      "projectPath": "C:\\Users\\HP\\source\\repos\\MangSchool\\API\\API.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\HP\\source\\repos\\MangSchool\\API\\API.csproj",
       "libraryId": "Microsoft.AspNet.WebApi.Core",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1605",
+      "level": "Error",
+      "message": "Warning As Error: Detected package downgrade: NLog.Extensions.Logging from 5.5.0 to 5.3.14. Reference the package directly from the project to select a different version. \r\n API -> NLog.Web.AspNetCore 5.5.0 -> NLog.Extensions.Logging (>= 5.5.0) \r\n API -> NLog.Extensions.Logging (>= 5.3.14)",
+      "projectPath": "C:\\Users\\HP\\source\\repos\\MangSchool\\API\\API.csproj",
+      "filePath": "C:\\Users\\HP\\source\\repos\\MangSchool\\API\\API.csproj",
+      "libraryId": "NLog.Extensions.Logging",
       "targetGraphs": [
         "net8.0"
       ]

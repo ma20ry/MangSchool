@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using NPOI.SS.Formula.Functions;
 using Serilog;
+using System.ComponentModel;
 using System.Text.Json;
 
 namespace Application.Helper.LoggingSystem
@@ -118,6 +119,32 @@ namespace Application.Helper.LoggingSystem
 
             Serilog.Log.Error(ex, "Error occurred while processing request: {@ErrorDetails}", errorDetails);
             return false;
+        }
+
+
+
+       
+       public async Task<bool> LogWarning<T>(WarningException warningException, string endpointName)
+        {
+            var errorDetails = new ErrorDetails
+            {
+                ErrorType = warningException.GetType().Name,
+                Message = warningException.Message,
+                Endpoint = endpointName,
+                Timestamp = DateTime.UtcNow, // Use UTC for consistency
+                userId = 1 // Replace with actual user ID if available
+            };
+
+            // Serialize error details
+            Serilog.Log.Warning(JsonSerializer.Serialize(errorDetails, new JsonSerializerOptions
+            {
+                WriteIndented = true
+            }).ToString() + ",");
+          
+
+         
+            // Await any necessary asynchronous operations here if needed
+            return false; // Placeholder for async operations
         }
 
 

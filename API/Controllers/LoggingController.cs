@@ -1,128 +1,121 @@
-﻿using Application.Helper;
-using Application.Helper.LoggingSystem.LoggingData;
+﻿using Application.Helper.LoggingSystem.LoggingData;
 using Microsoft.AspNetCore.Mvc;
 using Serilog;
 using System;
 using System.IO;
 using System.Threading.Tasks;
 using System.Text.Json;
+using ServiceStack.Web;
+using Application.Helper.savefile;
 
 
 namespace API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class FileController : ControllerBase
     {
-        [ApiController]
-        [Route("api/[controller]")]
-        public class FileController : ControllerBase
+        private readonly ISaveFile saveFile;
+
+        public FileController(ISaveFile saveFile)
         {
-            private readonly ISaveFile saveFile;
-
-            public FileController(ISaveFile saveFile)
-            {
-                this.saveFile = saveFile;
-            }
-
-            // GET: api/File/get-file/{fileName}
-            [HttpGet("get-file/{fileName}")]
-            public async Task<ActionResult> GetFile(string fileName, [FromQuery] string filterMessage = null,
-                                        [FromQuery] bool? filterSuccess = null,
-                                        [FromQuery] DateTime? filterTimestamp = null,
-                                        [FromQuery] string filterEndpoint = null,
-                                        [FromQuery] string filterData = null)
-            {
-                // تحديد مسار الملف
-                string filePath = Path.Combine(Directory.GetCurrentDirectory(), "logs", fileName);
-
-                try
-                {
-                    // تحقق مما إذا كان الملف موجودًا
-                    if (!System.IO.File.Exists(filePath))
-                    {
-                        return NotFound($"File '{fileName}' not found.");
-                    }
-
-                    // جلب محتوى الملف كسلسلة من السطور
-                    var lines = await System.IO.File.ReadAllLinesAsync(filePath);
-
-                    // قائمة للاحتفاظ بالسجلات المحللة
-                    List<LogDataFormat> logEntries = new List<LogDataFormat>();
-
-                    // محاولة تحليل كل سطر كـ JSON
-                    foreach (var line in lines)
-                    {
-                        if (string.IsNullOrWhiteSpace(line)) continue;
-
-                        try
-                        {
-                            // حاول تحليل السطر إلى كائن JSON
-                            var logEntry = JsonSerializer.Deserialize<LogDataFormat>(line);
-                            if (logEntry != null)
-                            {
-                                logEntries.Add(logEntry);
-                            }
-                        }
-                        catch (JsonException ex)
-                        {
-                            // تسجيل الخطأ الذي حدث أثناء التحليل
-                            Log.Error(ex, "Failed to deserialize line: {Line}", line);
-                            continue;
-                        }
-                    }
-
-                    // تنفيذ الفلترة بناءً على المدخلات
-                    var filteredLogs = logEntries.Where(log =>
-                    {
-                        bool matches = true;
-
-                        // فلترة بناءً على الرسالة
-                        if (!string.IsNullOrWhiteSpace(filterMessage))
-                        {
-                            matches &= log.message.Contains(filterMessage, StringComparison.OrdinalIgnoreCase);
-                        }
-
-                        // فلترة بناءً على حالة النجاح
-                        if (filterSuccess.HasValue)
-                        {
-                            matches &= log.success == filterSuccess.Value;
-                        }
-
-                        // فلترة بناءً على التاريخ والوقت
-                        if (filterTimestamp.HasValue)
-                        {
-                            matches &= log.Timestamp.Date == filterTimestamp.Value.Date;
-                        }
-
-                        // فلترة بناءً على الـ Endpoint
-                        if (!string.IsNullOrWhiteSpace(filterEndpoint))
-                        {
-                            matches &= log.Endpoint.Contains(filterEndpoint, StringComparison.OrdinalIgnoreCase);
-                        }
-
-                        // فلترة بناءً على البيانات (Data)
-                        if (!string.IsNullOrWhiteSpace(filterData))
-                        {
-                            // التأكد من أن filterData يتم التعامل معها كـ JSON قبل المقارنة
-                            matches &= JsonSerializer.Serialize(log.Data).Contains(filterData, StringComparison.OrdinalIgnoreCase);
-                        }
-
-                        return matches;
-                    }).ToList();
-
-                    // إذا كانت الفلترة أعادت نتائج فارغة
-                    if (!filteredLogs.Any())
-                    {
-                        return NotFound("No matching log entries found.");
-                    }
-
-                    // إرجاع البيانات المفلترة كاستجابة JSON
-                    return Ok(filteredLogs);
-                }
-                catch (Exception ex)
-                {
-                    // في حالة حدوث خطأ
-                    return StatusCode(500, $"An error occurred while reading the file: {ex.Message}");
-                }
-            }
-
-
+            this.saveFile = saveFile;
         }
+        // GET: api/File/get-file/{fileName}
+        [HttpGet("get-file/")]
+        public async Task<ActionResult> GetFile([FromQuery] string filterMessage = null,
+                                         [FromQuery] bool? filterSuccess = null,
+                                         [FromQuery] DateTime? filterTimestamp = null,
+                                         [FromQuery] string filterEndpoint = null,
+                                         [FromQuery] string filterData = null)
+        {
+            // Set log directory path
+            // Assuming you're reading from "logfile.txt"
+
+            // Assign current year and month
+            int currentYear = DateTime.Now.Year;
+            int currentMonth = DateTime.Now.Month;
+
+            string filePath = Path.Combine(Directory.GetCurrentDirectory(), "logs", currentYear.ToString(), currentMonth.ToString(),"Class", "Controller-" + currentYear.ToString()+ currentMonth.ToString()+".txt");
+            
+            try
+            {
+                // Check if the log file exists
+                if (!System.IO.File.Exists(filePath))
+                {
+                    return NotFound("File not found.");
+                }
+                var lines = await System.IO.File.ReadAllLinesAsync(filePath);
+                string data = " ";
+                List<LogDataFormat> logEntries = new List<LogDataFormat>();
+                foreach (var line in lines)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+
+                    try
+                    {
+                        // حاول تحليل السطر إلى كائن JSON
+                        data = data + line;
+
+                    }
+                    catch (JsonException ex)
+                    {
+                        // تسجيل الخطأ الذي حدث أثناء التحليل
+                        Log.Error(ex, "Failed to deserialize line: {Line}", line);
+                        continue;
+                    }
+                }
+                data = "[" + data;
+
+                data = data.Remove(data.Count() - 1);
+                data = data + "]";
+
+                List<LogDataFormat> result = JsonSerializer.Deserialize<List<LogDataFormat>>(data);
+
+                var filteredEntries = result.AsQueryable();
+              
+
+                // Apply filtering based on query parameters
+                if (!string.IsNullOrEmpty(filterMessage))
+                {
+                    filteredEntries = filteredEntries.Where(entry => entry.message.Contains(filterMessage, StringComparison.OrdinalIgnoreCase));
+                }
+                if (filterSuccess.HasValue)
+                {
+                    filteredEntries = filteredEntries.Where(entry => entry.success == filterSuccess.Value);
+                }
+
+                // Filter by current year and month if no timestamp filter is provided
+                if (filterTimestamp.HasValue)
+                {
+                    filteredEntries = filteredEntries.Where(entry => entry.Timestamp.Date == filterTimestamp.Value.Date);
+                }
+                else
+                {
+                    // If filterTimestamp is not provided, filter logs by the current year and month
+                    filteredEntries = filteredEntries.Where(entry => entry.Timestamp.Year == currentYear && entry.Timestamp.Month == currentMonth);
+                }
+
+                // Filter by Endpoint
+                if (!string.IsNullOrEmpty(filterEndpoint))
+                {
+                    filteredEntries = filteredEntries.Where(entry => entry.Endpoint.Equals(filterEndpoint, StringComparison.OrdinalIgnoreCase));
+                }
+
+                if (!filteredEntries.Any())
+                {
+                    return NotFound("No matching log entries found.");
+                }
+
+                // Return filtered entries as JSON
+                return Ok(filteredEntries.ToList());
+            }
+            catch (Exception ex)
+            {
+                // Handle errors
+                return StatusCode(500, $"An error occurred while reading the file: {ex.Message}");
+            }
+        }
+
     }
+}

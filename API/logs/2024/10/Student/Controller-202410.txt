@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "message": "Class successfully created!",
+  "Data": {
+    "name": "mmmm",
+    "birthday": "2012-10-27",
+    "average": 90,
+    "Numberofteachers": 8,
+    "Gender": "male",
+    "img": "\u0022C:\\Users\\HP\\Downloads\\computer science student.jpeg\u0022",
+    "ClassId": 1
+  },
+  "Endpoint": "/api/Student/Create",
+  "Timestamp": "2024-10-27T12:55:35.3251637+02:00",
+  "userId": 1
+},

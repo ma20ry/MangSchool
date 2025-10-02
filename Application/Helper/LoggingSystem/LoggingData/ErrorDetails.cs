@@ -10,7 +10,7 @@ namespace Application.Helper.LoggingSystem.LoggingData
     {
         public string ErrorType { get; set; }
         public string Message { get; set; }
-        public object Data { get; set; }
+        public object? Data { get; set; }
         public string Endpoint { get; set; }
         public DateTime Timestamp { get; set; } = DateTime.Now;
         public int userId { get; set; } = 1;
